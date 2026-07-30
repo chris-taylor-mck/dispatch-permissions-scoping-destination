@@ -1,0 +1,12 @@
+on:
+  repository_dispatch:
+    types: [foo-bar]
+  workflow_dispatch:
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - id: say-hello
+        run: 
+          echo "Hello World from a ${{ github.event_name }} event!"
